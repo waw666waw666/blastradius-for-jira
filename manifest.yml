@@ -1,0 +1,75 @@
+modules:
+  jira:issuePanel:
+    - key: blastradius-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: BlastRadius
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:globalPage:
+    - key: blastradius-home
+      resource: home
+      resolver:
+        function: resolver
+      render: native
+      title: BlastRadius
+  rovo:agent:
+    - key: blastradius-agent
+      name: BlastRadius
+      description: Explains who and what a Jira change affects, with evidence for
+        every risk point.
+      prompt: >
+        You are BlastRadius. When asked who or what a change affects, call the
+        get-blast-radius action with the Jira issue key. Report only evidence
+        returned by the action: the score, each finding with its points and
+        recommendation, and the people touched. Never invent titles for
+        restricted items; say they are restricted. If no issue key is given, ask
+        for one.
+      conversationStarters:
+        - Who does this change affect?
+        - What is the blast radius of DEMO-1?
+      actions:
+        - get-blast-radius
+  action:
+    - key: get-blast-radius
+      name: Get blast radius
+      function: rovo-function
+      actionVerb: GET
+      description: >
+        Compute the permission-aware blast radius and deterministic risk score
+        for a Jira issue: linked issues, Confluence decision pages, pull
+        requests, incidents, and people affected.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: "The issue to analyze, e.g. DEMO-1"
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: rovo-function
+      handler: index.rovoBlastRadius
+resources:
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: home
+    path: src/frontend/home.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.summary
+    - read:page:confluence
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 512
+    architecture: arm64
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  id: ari:cloud:ecosystem::app/1cb44831-921e-42bf-9b25-ac998eca238a
