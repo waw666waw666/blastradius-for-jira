@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@forge/api": "latest",
+    "@forge/bridge": "latest",
+    "@forge/react": "latest",
+    "@forge/resolver": "latest",
+    "react": "latest"
+  },
+  "description": "Permission-aware change blast radius + stale-decision risk panel for Jira (Forge).",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "blastradius-for-jira",
+  "private": true,
+  "scripts": {
+    "benchmark": "node -e \"import('./src/lib/benchmark.js').then(m=>console.table(m.runBenchmark()))\"",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
