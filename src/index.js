@@ -1,5 +1,11 @@
-import Resolver from '@forge/resolver';
-import api, { route } from '@forge/api';
+import ResolverModule from '@forge/resolver';
+import apiModule, { route } from '@forge/api';
+
+// @forge/resolver and @forge/api ship CommonJS; under the Forge bundler the
+// default import can arrive as the module namespace object, so unwrap .default
+// when present (live error 2026-12-17: "out_namespaceObject is not a constructor").
+const Resolver = ResolverModule?.default ?? ResolverModule;
+const api = apiModule?.default ?? apiModule;
 import {
   LIMITS, adfToText, buildGraph, classifyRemoteLink, parseSeedMarkers,
 } from './lib/graph.js';
